@@ -64,8 +64,967 @@
       }
     </script>
   </head>
-  <body class="bg-[#EEEAD7] text-[#2D0000] antialiased selection:bg-[#6D0808] selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="min-h-screen flex flex-col bg-[#EEEAD7] text-[#2D0000] antialiased selection:bg-[#6D0808] selection:text-white">
+    <!-- Sticky Navigation Bar -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-40 w-full transition-shadow duration-200 border-b border-[#6D0808]/10 bg-[#EEEAD7]/95 backdrop-blur-sm shadow-xs"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+        <!-- Zone 1: Brand Logo + Name -->
+        <a
+          href="#home"
+          class="flex items-center gap-3 shrink-0 group focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded-lg"
+        >
+          <div class="logo-frame flex items-center justify-center rounded-xl bg-[#FFFFFF] p-1 border border-[#C9A227]/50 shadow-sm shrink-0 overflow-hidden h-10 w-10">
+            <img
+              src="https://6af8443dc6870dc3d38e4623.imgix.net/Senea%20Muslim%20Restaurant%20Logo%20Collection.png"
+              alt="Senea Muslim Restaurant Official Logo"
+              referrerpolicy="no-referrer"
+              class="brand-logo-img w-full h-full object-contain"
+            />
+          </div>
+          <span class="font-display font-bold text-base sm:text-lg text-[#6D0808] whitespace-nowrap tracking-tight group-hover:text-[#2D0000] transition-colors">
+            Senea Muslim Restaurant
+          </span>
+        </a>
+
+        <!-- Zone 2: Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6">
+          <a
+            href="#home"
+            class="text-sm font-medium text-[#2D0000]/85 hover:text-[#6D0808] relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#C9A227] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded"
+          >
+            Home
+          </a>
+          <a
+            href="#categories"
+            class="text-sm font-medium text-[#2D0000]/85 hover:text-[#6D0808] relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#C9A227] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded"
+          >
+            Categories
+          </a>
+          <a
+            href="#menu"
+            class="text-sm font-medium text-[#2D0000]/85 hover:text-[#6D0808] relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#C9A227] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded"
+          >
+            Menu
+          </a>
+          <a
+            href="#about"
+            class="text-sm font-medium text-[#2D0000]/85 hover:text-[#6D0808] relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#C9A227] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded"
+          >
+            About Us
+          </a>
+          <a
+            href="#video"
+            class="text-sm font-medium text-[#2D0000]/85 hover:text-[#6D0808] relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#C9A227] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded"
+          >
+            Restaurant Video
+          </a>
+          <a
+            href="#location"
+            class="text-sm font-medium text-[#2D0000]/85 hover:text-[#6D0808] relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#C9A227] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded"
+          >
+            Location
+          </a>
+          <a
+            href="#contact"
+            class="text-sm font-medium text-[#2D0000]/85 hover:text-[#6D0808] relative py-1 whitespace-nowrap shrink-0 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-[#C9A227] hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded"
+          >
+            Contact
+          </a>
+        </nav>
+
+        <!-- Zone 3: Primary CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#menu"
+            data-explore-menu
+            class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-[#FFFFFF] bg-[#6D0808] hover:bg-[#2D0000] border border-[#C9A227]/60 rounded-lg shadow-xs transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+          >
+            Explore Menu
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+            class="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#FFFFFF] border border-[#6D0808]/20 text-[#6D0808] hover:bg-[#6D0808] hover:text-[#FFFFFF] transition-colors focus-visible:outline-2 focus-visible:outline-[#C9A227] cursor-pointer"
+          >
+            <svg id="mobile-icon-menu" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+            <svg id="mobile-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-nav-drawer"
+        class="hidden xl:hidden bg-[#FFFFFF] border-t border-[#6D0808]/15 shadow-lg animate-modal-enter"
+      >
+        <div class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+          <div class="flex items-center gap-3 pb-3 mb-2 border-b border-[#EEEAD7]">
+            <div class="logo-frame flex items-center justify-center rounded-xl bg-[#FFFFFF] p-1 border border-[#C9A227]/50 shadow-sm shrink-0 overflow-hidden h-10 w-10">
+              <img
+                src="https://6af8443dc6870dc3d38e4623.imgix.net/Senea%20Muslim%20Restaurant%20Logo%20Collection.png"
+                alt="Senea Muslim Restaurant Official Logo"
+                referrerpolicy="no-referrer"
+                class="brand-logo-img w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <p class="font-display font-bold text-[#6D0808] text-sm">
+                Senea Muslim Restaurant
+              </p>
+              <p class="text-xs text-[#757D6F]">Bale Robe, Ethiopia</p>
+            </div>
+          </div>
+
+          <a href="#home" data-mobile-link class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2D0000] hover:bg-[#EEEAD7] hover:text-[#6D0808] transition-colors">Home</a>
+          <a href="#categories" data-mobile-link class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2D0000] hover:bg-[#EEEAD7] hover:text-[#6D0808] transition-colors">Categories</a>
+          <a href="#menu" data-mobile-link class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2D0000] hover:bg-[#EEEAD7] hover:text-[#6D0808] transition-colors">Menu</a>
+          <a href="#about" data-mobile-link class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2D0000] hover:bg-[#EEEAD7] hover:text-[#6D0808] transition-colors">About Us</a>
+          <a href="#video" data-mobile-link class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2D0000] hover:bg-[#EEEAD7] hover:text-[#6D0808] transition-colors">Restaurant Video</a>
+          <a href="#location" data-mobile-link class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2D0000] hover:bg-[#EEEAD7] hover:text-[#6D0808] transition-colors">Location</a>
+          <a href="#contact" data-mobile-link class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2D0000] hover:bg-[#EEEAD7] hover:text-[#6D0808] transition-colors">Contact</a>
+
+          <div class="pt-2">
+            <a
+              href="#menu"
+              data-explore-menu
+              data-mobile-link
+              class="flex items-center justify-center w-full px-4 py-3 text-sm font-semibold text-[#FFFFFF] bg-[#6D0808] hover:bg-[#2D0000] rounded-lg border border-[#C9A227]/60 transition-colors"
+            >
+              Explore Menu
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section id="home" class="relative overflow-hidden bg-[#2D0000] text-[#FFFFFF]">
+        <div class="absolute inset-0">
+          <img
+            src="https://6af8443dc6870dc3d38e4623.imgix.net/Mandi-Chicken1.jpg"
+            alt="Traditional spiced Mendi rice and roasted chicken at Senea Muslim Restaurant"
+            referrerpolicy="no-referrer"
+            class="w-full h-full object-cover object-center scale-105 opacity-55"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-[#2D0000]/90 via-[#2D0000]/75 to-[#2D0000]/95"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#2D0000]/90 via-[#6D0808]/45 to-transparent"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
+          <div class="max-w-3xl animate-fade-up">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="logo-frame logo-lg flex items-center justify-center rounded-xl bg-[#FFFFFF] p-1 border border-[#C9A227]/50 shadow-lg ring-2 ring-[#C9A227]/60 shrink-0 overflow-hidden h-20 w-20 sm:h-24 sm:w-24">
+                <img
+                  src="https://6af8443dc6870dc3d38e4623.imgix.net/Senea%20Muslim%20Restaurant%20Logo%20Collection.png"
+                  alt="Senea Muslim Restaurant Official Logo"
+                  referrerpolicy="no-referrer"
+                  class="brand-logo-img w-full h-full object-contain"
+                />
+              </div>
+              <div class="border-l border-[#C9A227]/50 pl-4">
+                <p class="text-sm font-medium text-[#C9A227] tracking-wide">
+                  Bale Robe, Ethiopia
+                </p>
+                <p class="text-lg sm:text-xl font-display font-semibold text-[#FFFFFF]">
+                  Experience the Taste of Tradition
+                </p>
+              </div>
+            </div>
+
+            <h1
+              class="font-display font-bold text-[#FFFFFF] leading-tight tracking-tight mb-5"
+              style="font-size: clamp(2.25rem, 4.5vw, 3.85rem); text-wrap: balance;"
+            >
+              Welcome to Senea Muslim Restaurant
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#EEEAD7]/95 leading-relaxed max-w-2xl mb-8">
+              Discover delicious traditional Ethiopian and Arabian-inspired meals,
+              freshly prepared with care and served with warm hospitality.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#menu"
+                data-explore-menu
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#FFFFFF] bg-[#6D0808] hover:bg-[#840c0c] border border-[#C9A227] rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+              >
+                <svg class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"></path>
+                  <path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"></path>
+                  <path d="m2.1 21.8 6.4-6.3"></path>
+                  <path d="m19 5-7 7"></path>
+                </svg>
+                Explore Our Menu
+              </a>
+
+              <a
+                href="#location"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#FFFFFF] bg-[#2D0000]/75 hover:bg-[#FFFFFF] hover:text-[#2D0000] border border-[#FFFFFF]/40 hover:border-[#C9A227] rounded-xl backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+              >
+                <svg class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Find Our Location
+              </a>
+            </div>
+          </div>
+
+          <!-- Three Restaurant Highlights -->
+          <div class="mt-12 sm:mt-16 pt-8 border-t border-[#C9A227]/30 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex items-start gap-4 bg-[#2D0000]/65 backdrop-blur-md border border-[#C9A227]/30 rounded-xl p-5">
+              <span class="font-display font-bold text-lg text-[#C9A227] tabular-nums shrink-0">01.</span>
+              <div>
+                <h2 class="font-display text-lg font-semibold text-[#FFFFFF]">Traditional Food</h2>
+                <p class="text-sm text-[#EEEAD7]/85 mt-1 leading-relaxed">
+                  Authentic Ethiopian &amp; Arabian flavors prepared daily.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 bg-[#2D0000]/65 backdrop-blur-md border border-[#C9A227]/30 rounded-xl p-5">
+              <span class="font-display font-bold text-lg text-[#C9A227] tabular-nums shrink-0">02.</span>
+              <div>
+                <h2 class="font-display text-lg font-semibold text-[#FFFFFF]">Fresh Ingredients</h2>
+                <p class="text-sm text-[#EEEAD7]/85 mt-1 leading-relaxed">
+                  Carefully selected meats, spices, and natural fruits.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 bg-[#2D0000]/65 backdrop-blur-md border border-[#C9A227]/30 rounded-xl p-5">
+              <span class="font-display font-bold text-lg text-[#C9A227] tabular-nums shrink-0">03.</span>
+              <div>
+                <h2 class="font-display text-lg font-semibold text-[#FFFFFF]">Warm Hospitality</h2>
+                <p class="text-sm text-[#EEEAD7]/85 mt-1 leading-relaxed">
+                  Welcoming family dining in the heart of Bale Robe.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Food Category Cards Section -->
+      <section id="categories" class="py-16 sm:py-20 bg-[#EEEAD7] border-b border-[#6D0808]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-10 sm:mb-12">
+            <p class="text-sm font-semibold text-[#757D6F] mb-2">Curated Selection</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#6D0808] tracking-tight">
+              Explore Our Food Categories
+            </h2>
+            <p class="mt-3 text-base text-[#2D0000]/80 leading-relaxed">
+              Discover something delicious for every taste and every moment.
+            </p>
+          </div>
+
+          <div id="category-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Complete Digital Menu Section -->
+      <section id="menu" class="py-16 sm:py-20 bg-[#EEEAD7]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div class="max-w-2xl">
+              <p id="menu-total-kicker" class="text-sm font-semibold text-[#757D6F] mb-2">
+                58 Freshly Prepared Dishes &amp; Drinks
+              </p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#6D0808] tracking-tight">
+                Our Delicious Menu
+              </h2>
+              <p class="mt-3 text-base text-[#2D0000]/80 leading-relaxed">
+                Explore our carefully selected traditional meals, refreshing
+                drinks, and favorite treats.
+              </p>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full max-w-md">
+              <label for="menu-search" class="sr-only">
+                Search menu items by name or description
+              </label>
+              <svg
+                class="w-4 h-4 text-[#757D6F] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                id="menu-search"
+                type="text"
+                placeholder="Search Mendi, Tibs, Fish, Juices, Tea..."
+                class="w-full pl-11 pr-10 py-3 rounded-xl bg-[#FFFFFF] border border-[#6D0808]/20 text-sm text-[#2D0000] placeholder:text-[#757D6F] shadow-xs focus:outline-none focus:border-[#C9A227] focus:ring-2 focus:ring-[#C9A227]/25 transition-all"
+              />
+              <button
+                id="menu-search-clear"
+                type="button"
+                aria-label="Clear search"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 items-center justify-center rounded-lg text-[#757D6F] hover:text-[#6D0808] hover:bg-[#EEEAD7] transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="mb-8 space-y-3">
+            <div
+              id="category-filter-tabs"
+              role="tablist"
+              aria-label="Menu Categories"
+              class="flex flex-wrap items-center gap-2"
+            ></div>
+
+            <div
+              id="active-group-banner"
+              class="hidden flex-wrap items-center gap-2 text-xs text-[#2D0000]/80 bg-[#FFFFFF] border border-[#C9A227]/40 rounded-lg px-3.5 py-2"
+            >
+              <span id="active-group-title" class="font-semibold text-[#6D0808]"></span>
+              <span id="active-group-items"></span>
+              <button
+                id="active-group-reset"
+                type="button"
+                class="ml-auto font-semibold text-[#6D0808] underline hover:text-[#2D0000] cursor-pointer"
+              >
+                View All Menu
+              </button>
+            </div>
+          </div>
+
+          <!-- Result Summary -->
+          <div class="mb-6 flex items-center justify-between text-xs sm:text-sm text-[#757D6F] border-b border-[#6D0808]/10 pb-3">
+            <span id="menu-result-summary"></span>
+            <button
+              id="menu-reset-filters"
+              type="button"
+              class="hidden font-semibold text-[#6D0808] hover:text-[#2D0000] transition-colors cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          </div>
+
+          <!-- Menu Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+          <!-- Empty State -->
+          <div
+            id="menu-empty-state"
+            class="hidden bg-[#FFFFFF] rounded-2xl border border-[#6D0808]/12 p-10 text-center max-w-lg mx-auto"
+          >
+            <p class="font-display text-xl font-bold text-[#6D0808]">
+              No matching menu items found
+            </p>
+            <p id="menu-empty-text" class="mt-2 text-sm text-[#2D0000]/75">
+              Try another keyword or clear your active category filter to view all 58 items.
+            </p>
+            <button
+              id="menu-empty-reset"
+              type="button"
+              class="mt-5 px-5 py-2.5 rounded-lg bg-[#6D0808] text-[#FFFFFF] text-sm font-semibold hover:bg-[#2D0000] transition-colors cursor-pointer"
+            >
+              Show All Menu Items
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Restaurant Short View Video Section -->
+      <section id="video" class="py-16 sm:py-20 bg-[#2D0000] text-[#FFFFFF] border-y border-[#C9A227]/25">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-sm font-semibold text-[#C9A227] mb-2">Restaurant Presentation</p>
+            <h2
+              class="font-display text-3xl sm:text-4xl font-bold text-[#FFFFFF] tracking-tight"
+              style="text-wrap: balance;"
+            >
+              Take a Look Inside Senea Muslim Restaurant
+            </h2>
+            <p class="mt-3 text-base text-[#EEEAD7]/85 leading-relaxed">
+              Experience our restaurant atmosphere, delicious food, and warm
+              hospitality.
+            </p>
+          </div>
+
+          <div class="rounded-2xl p-2 sm:p-3 bg-[#6D0808]/45 border border-[#C9A227]/50 shadow-2xl">
+            <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-[#2D0000]">
+              <video
+                id="restaurant-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster="https://6af8443dc6870dc3d38e4623.imgix.net/Mandi-Chicken1.jpg"
+                class="restaurant-video w-full h-full object-cover"
+              >
+                <source src="https://6af8443dc6870dc3d38e4623.imgix.net/1115.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+
+              <div
+                id="restaurant-video-fallback"
+                class="hidden w-full h-full flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#2D0000] via-[#6D0808] to-[#2D0000]"
+              >
+                <div class="w-14 h-14 rounded-2xl border border-[#C9A227]/60 bg-[#2D0000]/70 flex items-center justify-center mb-4">
+                  <svg class="w-7 h-7 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M7 3v18"></path>
+                    <path d="M3 7.5h4"></path>
+                    <path d="M3 12h18"></path>
+                    <path d="M3 16.5h4"></path>
+                    <path d="M17 3v18"></path>
+                    <path d="M17 7.5h4"></path>
+                    <path d="M17 16.5h4"></path>
+                  </svg>
+                </div>
+                <p class="font-display text-xl font-bold text-[#FFFFFF]">
+                  Senea Muslim Restaurant Video Preview
+                </p>
+                <p class="mt-2 text-sm text-[#EEEAD7]/80 max-w-md">
+                  Unable to load the video player in this browser. You can explore our
+                  menu and visit us in Bale Robe.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section id="about" class="py-16 sm:py-20 bg-[#EEEAD7] border-b border-[#6D0808]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <p class="text-sm font-semibold text-[#757D6F] mb-2">Our Hospitality</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#6D0808] tracking-tight">
+                About Senea Muslim Restaurant
+              </h2>
+              <div class="w-16 h-0.5 bg-[#C9A227] my-5" aria-hidden="true"></div>
+              <p class="text-base sm:text-lg text-[#2D0000]/85 leading-relaxed">
+                Welcome to Senea Muslim Restaurant, where traditional flavors meet
+                warm hospitality. Located in Bale Robe, we are dedicated to
+                serving delicious meals, refreshing drinks, and traditional
+                favorites in a welcoming environment. Whether you visit us for
+                breakfast, lunch, or dinner, we look forward to serving you.
+              </p>
+
+              <div class="mt-8 pt-6 border-t border-[#6D0808]/15 grid grid-cols-3 gap-4 text-center sm:text-left">
+                <div>
+                  <p class="font-display text-lg font-bold text-[#6D0808]">Breakfast</p>
+                  <p class="text-xs sm:text-sm text-[#757D6F] mt-0.5">Fetira, Firfir &amp; Dulet</p>
+                </div>
+                <div>
+                  <p class="font-display text-lg font-bold text-[#6D0808]">Lunch</p>
+                  <p class="text-xs sm:text-sm text-[#757D6F] mt-0.5">Mendi, Tibs &amp; Chicken</p>
+                </div>
+                <div>
+                  <p class="font-display text-lg font-bold text-[#6D0808]">Dinner</p>
+                  <p class="text-xs sm:text-sm text-[#757D6F] mt-0.5">Fresh Juices &amp; Teas</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="h-full min-h-[280px] sm:min-h-[360px] rounded-2xl overflow-hidden border border-[#C9A227]/50 shadow-lg bg-[#2D0000]">
+                <img
+                  id="about-image"
+                  src="https://6af8443dc6870dc3d38e4623.imgix.net/Shekala%20Tibs.jpg"
+                  alt="Traditional sizzling Shekla Tibs prepared at Senea Muslim Restaurant"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  id="about-image-fallback"
+                  class="hidden w-full h-full flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#2D0000] to-[#6D0808]"
+                >
+                  <svg class="w-10 h-10 text-[#C9A227] mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                    <path d="M7 2v20"></path>
+                    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                  </svg>
+                  <p class="font-display text-xl font-bold text-[#FFFFFF]">
+                    Senea Muslim Restaurant
+                  </p>
+                  <p class="text-sm text-[#EEEAD7]/80 mt-1">Bale Robe, Ethiopia</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Information Section -->
+      <section id="payment" class="py-16 sm:py-20 bg-[#2D0000] text-[#FFFFFF]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-sm font-semibold text-[#C9A227] mb-2">Direct Transfer Details</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#FFFFFF] tracking-tight">
+              PAYMENT INFORMATION
+            </h2>
+            <p class="mt-3 text-base text-[#EEEAD7]/85 leading-relaxed">
+              Pay conveniently using our official payment details.
+            </p>
+          </div>
+
+          <div class="bg-[#EEEAD7] text-[#2D0000] rounded-2xl border border-[#C9A227]/60 shadow-2xl p-6 sm:p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <!-- CBE Account Number -->
+              <div class="bg-[#FFFFFF] rounded-xl border border-[#6D0808]/15 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs">
+                <div>
+                  <p class="text-xs font-semibold text-[#757D6F]">CBE Account Number</p>
+                  <p class="mt-1.5 font-semibold text-base sm:text-lg text-[#6D0808] tabular-nums break-words">
+                    1000479596488
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-[#EEEAD7]">
+                  <span
+                    data-copy-status="cbe"
+                    class="text-xs font-medium transition-opacity duration-200 text-[#6D0808] opacity-0"
+                    aria-live="polite"
+                  >
+                    Copied successfully!
+                  </span>
+
+                  <button
+                    type="button"
+                    data-copy-value="1000479596488"
+                    data-copy-target="cbe"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#6D0808] hover:bg-[#2D0000] text-[#FFFFFF] text-xs font-semibold border border-[#C9A227]/60 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                  >
+                    <svg data-copy-icon class="w-3.5 h-3.5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <svg data-check-icon class="hidden w-3.5 h-3.5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                    <span data-copy-label>Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- E-BIRR Number -->
+              <div class="bg-[#FFFFFF] rounded-xl border border-[#6D0808]/15 p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs">
+                <div>
+                  <p class="text-xs font-semibold text-[#757D6F]">E-BIRR Number</p>
+                  <p class="mt-1.5 font-semibold text-base sm:text-lg text-[#6D0808] tabular-nums break-words">
+                    0927780761
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-[#EEEAD7]">
+                  <span
+                    data-copy-status="ebirr"
+                    class="text-xs font-medium transition-opacity duration-200 text-[#6D0808] opacity-0"
+                    aria-live="polite"
+                  >
+                    Copied successfully!
+                  </span>
+
+                  <button
+                    type="button"
+                    data-copy-value="0927780761"
+                    data-copy-target="ebirr"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#6D0808] hover:bg-[#2D0000] text-[#FFFFFF] text-xs font-semibold border border-[#C9A227]/60 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                  >
+                    <svg data-copy-icon class="w-3.5 h-3.5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <svg data-check-icon class="hidden w-3.5 h-3.5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                    <span data-copy-label>Copy</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#6D0808]/15 flex items-center justify-center gap-2.5 text-sm text-[#2D0000]/85 text-center">
+              <svg class="w-4 h-4 text-[#6D0808] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" x2="12" y1="8" y2="12"></line>
+                <line x1="12" x2="12.01" y1="16" y2="16"></line>
+              </svg>
+              <p class="font-medium">
+                Please verify the payment information before making a payment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location Section -->
+      <section id="location" class="py-16 sm:py-20 bg-[#EEEAD7] border-b border-[#6D0808]/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div class="lg:col-span-5 bg-[#FFFFFF] rounded-2xl border border-[#6D0808]/15 p-6 sm:p-8 shadow-xs flex flex-col justify-between gap-6">
+              <div>
+                <p class="text-sm font-semibold text-[#757D6F] mb-2">Visit Our Restaurant</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#6D0808] tracking-tight">
+                  Find Us
+                </h2>
+                <div class="w-14 h-0.5 bg-[#C9A227] my-5" aria-hidden="true"></div>
+
+                <div class="flex items-start gap-3.5 bg-[#EEEAD7]/70 rounded-xl p-4 border border-[#6D0808]/10">
+                  <div class="w-10 h-10 rounded-lg bg-[#6D0808] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold text-[#757D6F]">Restaurant Address</p>
+                    <p class="mt-1 text-base font-semibold text-[#2D0000]">
+                      42C3+VXC, Robe, Bale Robe, Ethiopia.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=42C3%2BVXC%2C%20Robe%2C%20Ethiopia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#6D0808] hover:bg-[#2D0000] text-[#FFFFFF] text-sm font-semibold border border-[#C9A227]/60 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                  >
+                    <svg class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 3h6v6"></path>
+                      <path d="M10 14 21 3"></path>
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    </svg>
+                    Get Directions
+                  </a>
+
+                  <button
+                    type="button"
+                    data-copy-value="42C3+VXC, Robe, Bale Robe, Ethiopia."
+                    data-copy-target="address"
+                    data-copy-default-label="Copy Address"
+                    class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#EEEAD7] hover:bg-[#FFFFFF] text-[#6D0808] text-sm font-semibold border border-[#6D0808]/25 hover:border-[#C9A227] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                  >
+                    <svg data-copy-icon class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <svg data-check-icon class="hidden w-4 h-4 text-[#6D0808]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                    <span data-copy-label>Copy Address</span>
+                  </button>
+                </div>
+
+                <p
+                  data-copy-status="address"
+                  class="text-xs font-medium text-[#6D0808] h-4 transition-opacity duration-200 opacity-0"
+                  aria-live="polite"
+                >
+                  Copied successfully!
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="h-full min-h-[300px] sm:min-h-[380px] rounded-2xl overflow-hidden border border-[#6D0808]/20 shadow-sm bg-[#FFFFFF]">
+                <iframe
+                  title="Senea Muslim Restaurant Location Map - Bale Robe, Ethiopia"
+                  src="https://maps.google.com/maps?q=42C3%2BVXC%2C%20Robe%2C%20Ethiopia&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  class="w-full h-full min-h-[300px] sm:min-h-[380px] border-0"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-16 sm:py-20 bg-[#EEEAD7]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-sm font-semibold text-[#757D6F] mb-2">
+              Direct Assistance &amp; Inquiries
+            </p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#6D0808] tracking-tight">
+              Contact Senea Muslim Restaurant
+            </h2>
+            <p class="mt-3 text-base text-[#2D0000]/80 leading-relaxed">
+              Reach our restaurant team directly by phone or WhatsApp for quick
+              assistance.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Phone 1 -->
+            <div class="bg-[#FFFFFF] rounded-2xl border border-[#6D0808]/15 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#6D0808] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-[#757D6F]">Phone 1</p>
+                  <p class="font-display text-2xl font-bold text-[#6D0808] tabular-nums mt-0.5">
+                    0921979800
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href="tel:0921979800"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#6D0808] hover:bg-[#2D0000] text-[#FFFFFF] text-sm font-semibold border border-[#C9A227]/50 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                >
+                  <svg class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  Call 0921979800
+                </a>
+
+                <a
+                  href="https://wa.me/251921979800"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#EEEAD7] hover:bg-[#FFFFFF] text-[#2D0000] text-sm font-semibold border border-[#757D6F]/40 hover:border-[#C9A227] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                >
+                  <svg class="w-4 h-4 text-[#6D0808]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- Phone 2 -->
+            <div class="bg-[#FFFFFF] rounded-2xl border border-[#6D0808]/15 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-[#6D0808] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-[#757D6F]">Phone 2</p>
+                  <p class="font-display text-2xl font-bold text-[#6D0808] tabular-nums mt-0.5">
+                    0927780761
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href="tel:0927780761"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#6D0808] hover:bg-[#2D0000] text-[#FFFFFF] text-sm font-semibold border border-[#C9A227]/50 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                >
+                  <svg class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  Call 0927780761
+                </a>
+
+                <a
+                  href="https://wa.me/251927780761"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#EEEAD7] hover:bg-[#FFFFFF] text-[#2D0000] text-sm font-semibold border border-[#757D6F]/40 hover:border-[#C9A227] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+                >
+                  <svg class="w-4 h-4 text-[#6D0808]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#2D0000] text-[#EEEAD7] border-t-2 border-[#C9A227]/60 pb-20 sm:pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Column 1: Brand -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="logo-frame flex items-center justify-center rounded-xl bg-[#FFFFFF] p-1 border border-[#C9A227]/50 shadow-sm shrink-0 overflow-hidden h-12 w-12">
+                <img
+                  src="https://6af8443dc6870dc3d38e4623.imgix.net/Senea%20Muslim%20Restaurant%20Logo%20Collection.png"
+                  alt="Senea Muslim Restaurant Official Logo"
+                  referrerpolicy="no-referrer"
+                  class="brand-logo-img w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <h2 class="font-display text-lg font-bold text-[#FFFFFF]">
+                  Senea Muslim Restaurant
+                </h2>
+                <p class="text-xs text-[#C9A227]">Bale Robe, Ethiopia</p>
+              </div>
+            </div>
+            <p class="text-sm text-[#EEEAD7]/80 leading-relaxed">
+              Serving traditional Ethiopian and Arabian-inspired meals, freshly
+              prepared with care and warm hospitality in Bale Robe.
+            </p>
+          </div>
+
+          <!-- Column 2: Quick Navigation -->
+          <div>
+            <h3 class="font-display text-base font-bold text-[#C9A227] mb-4">
+              Quick Navigation
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#home" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">Home</a></li>
+              <li><a href="#categories" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">Categories</a></li>
+              <li><a href="#menu" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">Menu</a></li>
+              <li><a href="#video" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">Restaurant Video</a></li>
+              <li><a href="#about" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">About Us</a></li>
+              <li><a href="#payment" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">Payment Info</a></li>
+              <li><a href="#location" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">Location</a></li>
+              <li><a href="#contact" class="text-[#EEEAD7]/85 hover:text-[#C9A227] transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Menu Categories -->
+          <div>
+            <h3 class="font-display text-base font-bold text-[#C9A227] mb-4">
+              Menu Categories
+            </h3>
+            <ul id="footer-category-links" class="space-y-2 text-sm"></ul>
+          </div>
+
+          <!-- Column 4: Contact & Location -->
+          <div class="space-y-4">
+            <h3 class="font-display text-base font-bold text-[#C9A227]">
+              Location &amp; Contact
+            </h3>
+            <div class="flex items-start gap-2.5 text-sm text-[#EEEAD7]/85">
+              <svg class="w-4 h-4 text-[#C9A227] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=42C3%2BVXC%2C%20Robe%2C%20Ethiopia"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[#C9A227] transition-colors"
+              >
+                42C3+VXC, Robe, Bale Robe, Ethiopia.
+              </a>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="flex items-center justify-between gap-2 bg-[#6D0808]/45 border border-[#C9A227]/30 rounded-lg px-3 py-2 text-sm">
+                <a href="tel:0921979800" class="inline-flex items-center gap-2 text-[#FFFFFF] hover:text-[#C9A227] tabular-nums transition-colors">
+                  <svg class="w-3.5 h-3.5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  0921979800
+                </a>
+                <a href="https://wa.me/251921979800" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0921979800" class="inline-flex items-center gap-1 text-xs font-medium text-[#C9A227] hover:underline">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 bg-[#6D0808]/45 border border-[#C9A227]/30 rounded-lg px-3 py-2 text-sm">
+                <a href="tel:0927780761" class="inline-flex items-center gap-2 text-[#FFFFFF] hover:text-[#C9A227] tabular-nums transition-colors">
+                  <svg class="w-3.5 h-3.5 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  0927780761
+                </a>
+                <a href="https://wa.me/251927780761" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0927780761" class="inline-flex items-center gap-1 text-xs font-medium text-[#C9A227] hover:underline">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-[#C9A227]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#EEEAD7]/75 text-center">
+          <p>© 2026 Senea Muslim Restaurant. All Rights Reserved.</p>
+          <p class="text-[#C9A227]/90">Bale Robe, Ethiopia</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Fixed Bottom-Right Call Waiter Button (Beep Only) -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2">
+      <button
+        id="waiter-mute-btn"
+        type="button"
+        aria-label="Mute Call Waiter beep"
+        title="Mute beep sound"
+        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#2D0000]/90 hover:bg-[#2D0000] text-[#EEEAD7] border border-[#C9A227]/60 shadow-lg flex items-center justify-center transition-transform duration-150 hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+      >
+        <svg id="waiter-icon-unmuted" class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="waiter-icon-muted" class="hidden w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="22" x2="16" y1="9" y2="15"></line>
+          <line x1="16" x2="22" y1="9" y2="15"></line>
+        </svg>
+      </button>
+
+      <button
+        id="call-waiter-btn"
+        type="button"
+        class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-[#6D0808] hover:bg-[#2D0000] text-[#FFFFFF] text-sm font-semibold border border-[#C9A227] shadow-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#C9A227]"
+      >
+        <svg class="w-4 h-4 text-[#C9A227]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+        </svg>
+        <span>Call Waiter</span>
+      </button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
