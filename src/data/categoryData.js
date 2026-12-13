@@ -1,5 +1,5 @@
 export const RESTAURANT_LOGO =
-  "https://6af8443dc6870dc3d38e4623.imgix.net/Senea%20Muslim%20Restaurant%20Logo%20Collection.png";
+  "https://6af8443dc6870dc3d38e4623.imgix.net/sandbox/SENEA.jpeg";
 
 export const RESTAURANT_VIDEO_URL =
   "https://6af8443dc6870dc3d38e4623.imgix.net/1115.mp4";

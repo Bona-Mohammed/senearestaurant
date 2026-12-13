@@ -4,6 +4,7 @@ import {
   CATEGORY_GROUPS,
   MENU_FILTER_CATEGORIES,
 } from "./data/categoryData.js";
+import { CAROUSELS } from "./data/carouselData.js";
 
 function ensureTailwindRuntime() {
   if (!document.body) return;
@@ -496,17 +497,642 @@ function initMediaFallbacks() {
       videoFallback.classList.add("flex");
     });
   }
+}
 
-  const aboutImg = document.getElementById("about-image");
-  const aboutFallback = document.getElementById("about-image-fallback");
-  if (aboutImg && aboutFallback) {
-    aboutImg.addEventListener("error", () => {
-      aboutImg.classList.add("hidden");
-      aboutFallback.classList.remove("hidden");
-      aboutFallback.classList.add("flex");
+function parseBooleanAttr(value, fallback) {
+  if (value === null || value === undefined || value === "") return fallback;
+  const normalized = String(value).trim().toLowerCase();
+  if (normalized === "true" || normalized === "1" || normalized === "yes") {
+    return true;
+  }
+  if (normalized === "false" || normalized === "0" || normalized === "no") {
+    return false;
+  }
+  return fallback;
+}
+
+function parseNumberAttr(value, fallback) {
+  if (value === null || value === undefined || value === "") return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function resolveAspectClass(value, fallback = "aspect-[4/3]") {
+  if (!value) return fallback;
+  const trimmed = value.trim();
+  if (trimmed.startsWith("aspect-")) return trimmed;
+  if (/^\d+\/\d+$/.test(trimmed)) return `aspect-[${trimmed}]`;
+  return fallback;
+}
+
+function parseShortcodeAttributes(rawAttrs) {
+  /** @type {Record<string, string>} */
+  const attrs = {};
+  const attrRegex = /([a-zA-Z0-9_-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s\]]+))/g;
+  let match;
+  while ((match = attrRegex.exec(rawAttrs)) !== null) {
+    const key = match[1].toLowerCase();
+    const val = match[2] ?? match[3] ?? match[4] ?? "";
+    attrs[key] = val;
+  }
+  return attrs;
+}
+
+function expandCarouselShortcodes(root = document.body) {
+  if (!root) return;
+  const shortcodeRegex = /\[senea-carousel(?:\s+([^\]]*))?\]/gi;
+  const skipTags = new Set([
+    "SCRIPT",
+    "STYLE",
+    "NOSCRIPT",
+    "TEXTAREA",
+    "CODE",
+    "PRE",
+  ]);
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  /** @type {Text[]} */
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!(node instanceof Text)) continue;
+    const parent = node.parentElement;
+    if (!parent || skipTags.has(parent.tagName)) continue;
+    if (node.nodeValue && node.nodeValue.includes("[senea-carousel")) {
+      textNodes.push(node);
+    }
+  }
+
+  textNodes.forEach((textNode) => {
+    const text = textNode.nodeValue || "";
+    shortcodeRegex.lastIndex = 0;
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+    let match;
+
+    while ((match = shortcodeRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        fragment.appendChild(
+          document.createTextNode(text.slice(lastIndex, match.index))
+        );
+      }
+
+      const attrs = parseShortcodeAttributes(match[1] || "");
+      const mount = document.createElement("div");
+      mount.setAttribute("data-carousel", attrs.id || "custom");
+      if (attrs.class) mount.className = attrs.class;
+
+      const attrMap = {
+        speed: "data-speed",
+        transition: "data-transition",
+        autoplay: "data-autoplay",
+        pause: "data-pause-on-hover",
+        loop: "data-loop",
+        arrows: "data-arrows",
+        dots: "data-dots",
+        aspect: "data-aspect",
+        radius: "data-radius",
+        border: "data-border",
+        bg: "data-bg",
+        accent: "data-accent",
+        fit: "data-fit",
+        float: "data-float",
+        slides: "data-slides",
+        links: "data-links",
+        label: "data-label",
+      };
+
+      Object.entries(attrMap).forEach(([shortKey, dataAttr]) => {
+        if (attrs[shortKey] !== undefined) {
+          mount.setAttribute(dataAttr, attrs[shortKey]);
+        }
+      });
+
+      fragment.appendChild(mount);
+      lastIndex = shortcodeRegex.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+
+    textNode.parentNode?.replaceChild(fragment, textNode);
+  });
+}
+
+function resolveSlidesFromElement(el, preset) {
+  const inlineSlidesAttr = el.getAttribute("data-slides");
+  const inlineLinksAttr = el.getAttribute("data-links");
+  const defaultFit = el.getAttribute("data-fit");
+
+  if (inlineSlidesAttr) {
+    const trimmed = inlineSlidesAttr.trim();
+    if (trimmed.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter((item) => item && typeof item.image === "string")
+            .map((item, index) => ({
+              image: item.image,
+              alt: item.alt || `Senea Muslim Restaurant slide ${index + 1}`,
+              href: item.href || "",
+              target: item.target || "",
+              fit: item.fit || defaultFit || "cover",
+              bgClass: item.bgClass || "",
+              paddingClass: item.paddingClass || "",
+              filterCategory: item.filterCategory || "",
+            }));
+        }
+      } catch {
+        // Fallback to comma-separated list below
+      }
+    }
+
+    const urls = trimmed
+      .split(",")
+      .map((u) => u.trim())
+      .filter(Boolean);
+    const links = inlineLinksAttr
+      ? inlineLinksAttr.split(",").map((l) => l.trim())
+      : [];
+
+    return urls.map((url, index) => ({
+      image: url,
+      alt: `Senea Muslim Restaurant gallery image ${index + 1}`,
+      href: links[index] || "",
+      target: "",
+      fit: defaultFit || "cover",
+      bgClass: "",
+      paddingClass: "",
+      filterCategory: "",
+    }));
+  }
+
+  const presetSlides = preset?.slides || [];
+  if (!defaultFit) return presetSlides;
+  return presetSlides.map((slide) => ({
+    ...slide,
+    fit: /** @type {"cover"|"contain"} */ (defaultFit),
+  }));
+}
+
+function mountSingleCarousel(el) {
+  if (!(el instanceof HTMLElement)) return;
+  if (el.getAttribute("data-carousel-mounted") === "true") return;
+
+  const carouselId = el.getAttribute("data-carousel") || "about-gallery";
+  const preset = CAROUSELS[carouselId];
+  const slides = resolveSlidesFromElement(el, preset);
+  if (!slides.length) return;
+
+  const rawSpeedAttr = el.getAttribute("data-speed");
+  const speedMs = Math.max(
+    600,
+    parseNumberAttr(rawSpeedAttr, preset?.speed ?? 4000)
+  );
+  const transitionMs = Math.max(
+    150,
+    parseNumberAttr(
+      el.getAttribute("data-transition"),
+      preset?.transitionDuration ?? 550
+    )
+  );
+  const autoplayDisabledBySpeed =
+    rawSpeedAttr === "0" || rawSpeedAttr === "false";
+  const prefersReducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const autoplay =
+    !autoplayDisabledBySpeed &&
+    !prefersReducedMotion &&
+    parseBooleanAttr(el.getAttribute("data-autoplay"), preset?.autoplay ?? true);
+  const pauseOnHover = parseBooleanAttr(
+    el.getAttribute("data-pause-on-hover"),
+    preset?.pauseOnHover ?? true
+  );
+  const loop = parseBooleanAttr(
+    el.getAttribute("data-loop"),
+    preset?.loop ?? true
+  );
+  const showArrows =
+    slides.length > 1 &&
+    parseBooleanAttr(
+      el.getAttribute("data-arrows"),
+      preset?.showArrows ?? true
+    );
+  const showDots =
+    slides.length > 1 &&
+    parseBooleanAttr(el.getAttribute("data-dots"), preset?.showDots ?? true);
+  const enableFloat = parseBooleanAttr(
+    el.getAttribute("data-float"),
+    preset?.floatAnimation ?? false
+  );
+
+  const aspectClass = resolveAspectClass(
+    el.getAttribute("data-aspect"),
+    preset?.aspectClass || "aspect-[4/3]"
+  );
+  const radiusAttr = el.getAttribute("data-radius");
+  const radiusClass =
+    radiusAttr && radiusAttr.startsWith("rounded")
+      ? radiusAttr
+      : preset?.radiusClass || "rounded-2xl";
+  const borderAttr = el.getAttribute("data-border");
+  const borderClass =
+    borderAttr && borderAttr.includes("border")
+      ? borderAttr
+      : preset?.borderClass || "border-2 border-[#C9A227]/60";
+  const bgAttr = el.getAttribute("data-bg");
+  const bgClass =
+    bgAttr && bgAttr.startsWith("bg-")
+      ? bgAttr
+      : preset?.bgClass || "bg-[#2D0000]";
+  const regionLabel =
+    el.getAttribute("data-label") || "Senea Muslim Restaurant Gallery";
+
+  const accentColor = el.getAttribute("data-accent");
+  const controlBg = el.getAttribute("data-control-bg");
+  const controlColor = el.getAttribute("data-control-color");
+
+  const slidesMarkup = slides
+    .map((slide, index) => {
+      const isContain = slide.fit === "contain";
+      const slideBg = slide.bgClass || (isContain ? "bg-[#FFFFFF]" : "");
+      const imgFitClass = isContain
+        ? `object-contain ${slide.paddingClass || "p-3"}`
+        : "object-cover";
+      const hasLink = Boolean(slide.href);
+      const isExternal =
+        hasLink && /^https?:\/\//i.test(String(slide.href));
+      const targetAttr =
+        slide.target || (isExternal ? "_blank" : "");
+      const relAttr =
+        targetAttr === "_blank" ? 'rel="noopener noreferrer"' : "";
+
+      const mediaContent = `
+        <img
+          src="${escapeHtml(slide.image)}"
+          alt="${escapeHtml(slide.alt)}"
+          loading="${index === 0 ? "eager" : "lazy"}"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          class="senea-carousel-img w-full h-full ${imgFitClass} transition-transform duration-500 ease-out group-hover/carousel:scale-104"
+        />
+        <div
+          class="senea-carousel-fallback hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#2D0000] to-[#6D0808]"
+          aria-hidden="true"
+        >
+          <svg class="w-9 h-9 text-[#C9A227] mb-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+            <path d="M7 2v20"></path>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+          </svg>
+          <p class="font-display text-lg font-bold text-[#FFFFFF]">
+            Senea Muslim Restaurant
+          </p>
+          <p class="text-xs text-[#EEEAD7]/80 mt-1">Bale Robe, Ethiopia</p>
+        </div>
+      `;
+
+      return `
+        <div
+          class="senea-carousel-slide relative w-full h-full shrink-0 ${slideBg}"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="Slide ${index + 1} of ${slides.length}: ${escapeHtml(
+        slide.alt
+      )}"
+        >
+          ${
+            hasLink
+              ? `<a
+                  href="${escapeHtml(slide.href)}"
+                  ${targetAttr ? `target="${escapeHtml(targetAttr)}"` : ""}
+                  ${relAttr}
+                  ${
+                    slide.filterCategory
+                      ? `data-slide-filter="${escapeHtml(
+                          slide.filterCategory
+                        )}"`
+                      : ""
+                  }
+                  aria-label="${escapeHtml(slide.alt)}"
+                  class="block w-full h-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C9A227]"
+                >${mediaContent}</a>`
+              : mediaContent
+          }
+        </div>
+      `;
+    })
+    .join("");
+
+  const arrowsMarkup = showArrows
+    ? `
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Previous slide"
+        class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center border border-[#C9A227]/65 shadow-md transition-all duration-200 cursor-pointer opacity-90 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#C9A227] hover:scale-105"
+        style="background-color: var(--carousel-control-bg); color: var(--carousel-control-color);"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Next slide"
+        class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center border border-[#C9A227]/65 shadow-md transition-all duration-200 cursor-pointer opacity-90 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#C9A227] hover:scale-105"
+        style="background-color: var(--carousel-control-bg); color: var(--carousel-control-color);"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    `
+    : "";
+
+  const dotsMarkup = showDots
+    ? `
+      <div
+        class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#2D0000]/65 backdrop-blur-xs border border-[#FFFFFF]/15"
+        role="tablist"
+        aria-label="Choose slide"
+      >
+        ${slides
+          .map(
+            (_, idx) => `
+          <button
+            type="button"
+            role="tab"
+            data-carousel-dot="${idx}"
+            aria-label="Go to slide ${idx + 1}"
+            aria-selected="${idx === 0 ? "true" : "false"}"
+            class="senea-carousel-dot w-7 h-7 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C9A227] rounded-full"
+          >
+            <span class="senea-carousel-dot-pip block w-2 h-2 rounded-full bg-[#EEEAD7]/70 border border-[#2D0000]/30 transition-all duration-200"></span>
+          </button>
+        `
+          )
+          .join("")}
+      </div>
+    `
+    : "";
+
+  el.setAttribute("data-carousel-mounted", "true");
+  el.innerHTML = `
+    <div
+      class="senea-carousel group/carousel relative w-full ${aspectClass} ${radiusClass} ${borderClass} ${bgClass} overflow-hidden shadow-xl transition-shadow duration-300 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-[#C9A227] ${
+        enableFloat ? "animate-about-float" : ""
+      }"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="${escapeHtml(regionLabel)}"
+      tabindex="0"
+    >
+      <div class="senea-carousel-track" data-carousel-track>
+        ${slidesMarkup}
+      </div>
+      ${arrowsMarkup}
+      ${dotsMarkup}
+    </div>
+  `;
+
+  const root = el.querySelector(".senea-carousel");
+  const track = el.querySelector("[data-carousel-track]");
+  if (!(root instanceof HTMLElement) || !(track instanceof HTMLElement)) return;
+
+  root.style.setProperty("--carousel-transition-ms", `${transitionMs}ms`);
+  if (accentColor) root.style.setProperty("--carousel-accent", accentColor);
+  if (controlBg) root.style.setProperty("--carousel-control-bg", controlBg);
+  if (controlColor) {
+    root.style.setProperty("--carousel-control-color", controlColor);
+  }
+  if (bgAttr && !bgAttr.startsWith("bg-")) {
+    root.style.backgroundColor = bgAttr;
+  }
+  if (borderAttr && !borderAttr.includes("border")) {
+    root.style.borderColor = borderAttr;
+  }
+  if (radiusAttr && !radiusAttr.startsWith("rounded")) {
+    root.style.borderRadius = radiusAttr;
+  }
+
+  // Image error fallbacks per slide
+  root.querySelectorAll(".senea-carousel-img").forEach((img) => {
+    img.addEventListener("error", () => {
+      img.classList.add("hidden");
+      const fallback = img.parentElement?.querySelector(
+        ".senea-carousel-fallback"
+      );
+      if (fallback) {
+        fallback.classList.remove("hidden");
+        fallback.classList.add("flex");
+      }
+    });
+  });
+
+  // Slide link optional menu category integration
+  root.querySelectorAll("[data-slide-filter]").forEach((anchor) => {
+    anchor.addEventListener("click", () => {
+      const category = anchor.getAttribute("data-slide-filter");
+      if (!category) return;
+      state.activeFilter = category;
+      state.searchQuery = "";
+      const searchInput = document.getElementById("menu-search");
+      if (searchInput instanceof HTMLInputElement) {
+        searchInput.value = "";
+      }
+      renderMenuSection();
+    });
+  });
+
+  let currentIndex = 0;
+  let timerId = /** @type {number | null} */ (null);
+  let isHoverPaused = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  const prevBtn = root.querySelector("[data-carousel-prev]");
+  const nextBtn = root.querySelector("[data-carousel-next]");
+  const dotButtons = Array.from(
+    root.querySelectorAll("[data-carousel-dot]")
+  );
+
+  const updateUI = () => {
+    track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+
+    dotButtons.forEach((dot, idx) => {
+      dot.setAttribute("aria-selected", idx === currentIndex ? "true" : "false");
+    });
+
+    if (!loop) {
+      if (prevBtn instanceof HTMLButtonElement) {
+        prevBtn.disabled = currentIndex === 0;
+        prevBtn.classList.toggle("opacity-40", currentIndex === 0);
+      }
+      if (nextBtn instanceof HTMLButtonElement) {
+        nextBtn.disabled = currentIndex === slides.length - 1;
+        nextBtn.classList.toggle("opacity-40", currentIndex === slides.length - 1);
+      }
+    }
+  };
+
+  const goTo = (nextIndex) => {
+    if (slides.length <= 1) return;
+    if (loop) {
+      currentIndex = ((nextIndex % slides.length) + slides.length) % slides.length;
+    } else {
+      currentIndex = Math.max(0, Math.min(slides.length - 1, nextIndex));
+    }
+    updateUI();
+  };
+
+  const stopAutoplay = () => {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  };
+
+  const startAutoplay = () => {
+    stopAutoplay();
+    if (!autoplay || slides.length <= 1 || isHoverPaused || document.hidden) {
+      return;
+    }
+    timerId = window.setInterval(() => {
+      if (!loop && currentIndex >= slides.length - 1) {
+        stopAutoplay();
+        return;
+      }
+      goTo(currentIndex + 1);
+    }, speedMs);
+  };
+
+  const resetAutoplay = () => {
+    if (autoplay && !isHoverPaused) {
+      startAutoplay();
+    }
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goTo(currentIndex - 1);
+      resetAutoplay();
     });
   }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goTo(currentIndex + 1);
+      resetAutoplay();
+    });
+  }
+
+  dotButtons.forEach((dot) => {
+    dot.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const idx = Number(dot.getAttribute("data-carousel-dot"));
+      if (Number.isInteger(idx)) {
+        goTo(idx);
+        resetAutoplay();
+      }
+    });
+  });
+
+  if (pauseOnHover) {
+    root.addEventListener("mouseenter", () => {
+      isHoverPaused = true;
+      stopAutoplay();
+    });
+    root.addEventListener("mouseleave", () => {
+      isHoverPaused = false;
+      startAutoplay();
+    });
+    root.addEventListener("focusin", () => {
+      isHoverPaused = true;
+      stopAutoplay();
+    });
+    root.addEventListener("focusout", (event) => {
+      const nextTarget = /** @type {Node | null} */ (event.relatedTarget);
+      if (!nextTarget || !root.contains(nextTarget)) {
+        isHoverPaused = false;
+        startAutoplay();
+      }
+    });
+  }
+
+  root.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goTo(currentIndex - 1);
+      resetAutoplay();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(currentIndex + 1);
+      resetAutoplay();
+    }
+  });
+
+  root.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length !== 1) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  root.addEventListener(
+    "touchend",
+    (event) => {
+      if (event.changedTouches.length !== 1) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+        goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+        resetAutoplay();
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopAutoplay();
+    } else {
+      startAutoplay();
+    }
+  });
+
+  updateUI();
+  startAutoplay();
 }
+
+function initCarousels(root = document.body) {
+  expandCarouselShortcodes(root);
+  const mounts = document.querySelectorAll("[data-carousel]");
+  mounts.forEach((mount) => mountSingleCarousel(mount));
+}
+
+function registerSeneaCarousel(id, config) {
+  if (!id || !config) return;
+  CAROUSELS[id] = config;
+}
+
+/** @type {any} */ (window).SeneaCarousel = {
+  register: registerSeneaCarousel,
+  refresh: () => initCarousels(document.body),
+};
 
 async function copyTextToClipboard(text) {
   if (navigator.clipboard && window.isSecureContext) {
@@ -699,6 +1325,7 @@ function initApp() {
   renderCategoryCards();
   initMenuControls();
   initMediaFallbacks();
+  initCarousels();
   initClipboardActions();
   initFooterCategories();
   initCallWaiter();
