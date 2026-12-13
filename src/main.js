@@ -1,10 +1,25 @@
-import "./index.css";
 import { menuData } from "./data/menuData.js";
 import {
   CATEGORY_CARDS,
   CATEGORY_GROUPS,
   MENU_FILTER_CATEGORIES,
 } from "./data/categoryData.js";
+
+function ensureTailwindRuntime() {
+  if (!document.body) return;
+  const probe = document.createElement("div");
+  probe.className = "hidden";
+  document.body.appendChild(probe);
+  const tailwindActive = window.getComputedStyle(probe).display === "none";
+  probe.remove();
+
+  if (!tailwindActive && !document.getElementById("tailwind-browser-runtime")) {
+    const script = document.createElement("script");
+    script.id = "tailwind-browser-runtime";
+    script.src = "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4";
+    document.head.appendChild(script);
+  }
+}
 
 const state = {
   activeFilter: "All Menu",
@@ -677,7 +692,8 @@ function initCallWaiter() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
+  ensureTailwindRuntime();
   initLogoFallbacks();
   initNavbar();
   renderCategoryCards();
@@ -686,4 +702,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initClipboardActions();
   initFooterCategories();
   initCallWaiter();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
